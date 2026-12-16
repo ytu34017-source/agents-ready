@@ -1,0 +1,63 @@
+{
+  "name": "agents-ready",
+  "version": "0.1.0",
+  "description": "Generate and verify AGENTS.md so AI coding agents get accurate setup and command instructions.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ytu34017-source/agents-ready.git"
+  },
+  "homepage": "https://github.com/ytu34017-source/agents-ready#readme",
+  "bugs": {
+    "url": "https://github.com/ytu34017-source/agents-ready/issues"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "agents-ready": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "action.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "ROADMAP.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:agents": "node src/cli.js check . --strict",
+    "prepublishOnly": "npm test && npm run lint && npm run format:check && npm run check:agents"
+  },
+  "keywords": [
+    "agents-md",
+    "agents",
+    "codex",
+    "ai-agents",
+    "developer-tools",
+    "cli",
+    "documentation",
+    "maintainers"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3"
+  }
+}

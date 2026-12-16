@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a crash, false positive, false negative, or incorrect generated output.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve agents-ready. Please provide a minimal, reproducible example. Do not include secrets or private repository contents.
+  - type: input
+    id: version
+    attributes:
+      label: agents-ready version
+      description: Output of `agents-ready --version` or `node src/cli.js --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options:
+        - init
+        - sync
+        - check
+        - library API
+        - GitHub Action
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the full output and exit code if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Show the relevant manifest, directory layout, and AGENTS.md snippet.
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Node.js version.
+      placeholder: Windows 11, Node.js 24.22.1
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and pull requests.
+          required: true
+        - label: I removed secrets and private repository details from this report.
+          required: true

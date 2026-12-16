@@ -1,0 +1,36 @@
+name: agents-ready check
+description: Verify AGENTS.md sections, shell commands, local links, and generated-block freshness.
+author: agents-ready contributors
+
+inputs:
+  path:
+    description: Repository directory to check, relative to the workspace.
+    required: false
+    default: '.'
+  strict:
+    description: Treat warnings as errors ("true" or "false").
+    required: false
+    default: 'true'
+  freshness:
+    description: Verify the generated block against current manifests ("true" or "false").
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Run agents-ready check
+      shell: bash
+      env:
+        AGENTS_READY_PATH: ${{ inputs.path }}
+        AGENTS_READY_STRICT: ${{ inputs.strict }}
+        AGENTS_READY_FRESHNESS: ${{ inputs.freshness }}
+      run: |
+        args=(check "$AGENTS_READY_PATH")
+        if [ "$AGENTS_READY_STRICT" = "true" ]; then
+          args+=(--strict)
+        fi
+        if [ "$AGENTS_READY_FRESHNESS" = "false" ]; then
+          args+=(--no-freshness)
+        fi
+        node "$GITHUB_ACTION_PATH/src/cli.js" "${args[@]}"
